@@ -1,0 +1,60 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f9;
+    color: #333;
+    max-width: 500px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+h1 {
+    color: #2b4c7e;
+}
+
+.giris {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.giris input {
+    flex: 1;
+    padding: 8px 12px;
+    border: 2px solid #567ebb;
+    border-radius: 20px;
+}
+
+button {
+    padding: 8px 16px;
+    background-color: #567ebb;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: white;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+li.bitti span {
+    text-decoration: line-through;
+    color: #999;
+}
+
+li button {
+    background-color: #d9534f;
+    padding: 4px 10px;
+}

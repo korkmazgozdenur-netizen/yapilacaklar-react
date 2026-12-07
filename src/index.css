@@ -58,3 +58,7 @@ li button {
     background-color: #d9534f;
     padding: 4px 10px;
 }
+.hata {
+    color: #d9534f;
+    margin: -12px 0 12px;
+}

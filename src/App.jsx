@@ -1,54 +1,42 @@
-import {useState} from "react";
+import { useState, useEffect } from "react";
+import { gorevleriOku, gorevleriKaydet } from "./depo.js";
+import Gorev from "./components/Gorev.jsx";
+import GorevFormu from "./components/GorevFormu.jsx";
 
-function Gorev({gorev, bittiDegistir, gorevSil }) {
-  return(
-    <li
-        className={gorev.bitti ? "bitti" : ""}
-        onClick ={() => bittiDegistir(gorev.id)}
-        
-    >
-      <span>{gorev.metin}</span>
-      <button
-        onClick={(olay) => {
-          olay.stopPropagation();
-          gorevSil(gorev.id);
+function App() {
+    const [gorevler, setGorevler] = useState(() => gorevleriOku());
 
-        }}
-        >
-          Sil
-          </button>
-          </li>
-  );
-}function App() {
-    const [gorevler, setGorevler] = useState([
-        { id: 1, metin: "Git çalış", bitti: true },
-        { id: 2, metin: "README yaz", bitti: false },
-        { id: 3, metin: "React öğren", bitti: false },
-    ]);
+    useEffect(() => {
+        gorevleriKaydet(gorevler);
+    }, [gorevler]);
 
-    function bittiDegistir(id) {
+    function ekle(metin) {
+        setGorevler([...gorevler, { id: Date.now(), metin: metin, bitti: false }]);
+    }
+
+    function toggle(id) {
         setGorevler(
             gorevler.map((g) => (g.id === id ? { ...g, bitti: !g.bitti } : g))
         );
     }
 
-    function gorevSil(id) {
+    function sil(id) {
         setGorevler(gorevler.filter((g) => g.id !== id));
     }
 
     const kalan = gorevler.filter((g) => !g.bitti).length;
 
+    useEffect(() => {
+        document.title = `Kalan görev: ${kalan}`;
+    }, [kalan]);
+
     return (
         <main>
             <h1>Yapılacaklar</h1>
+            <GorevFormu onEkle={ekle} />
             <ul>
                 {gorevler.map((g) => (
-                    <Gorev
-                        key={g.id}
-                        gorev={g}
-                        bittiDegistir={bittiDegistir}
-                        gorevSil={gorevSil}
-                    />
+                    <Gorev key={g.id} gorev={g} onToggle={toggle} onSil={sil} />
                 ))}
             </ul>
             <p>Kalan görev: {kalan}</p>

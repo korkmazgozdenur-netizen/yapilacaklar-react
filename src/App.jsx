@@ -1,3 +1,4 @@
+import { nanoid } from "nanoid";
 import { useState, useEffect } from "react";
 import { gorevleriOku, gorevleriKaydet } from "./depo.js";
 import Gorev from "./components/Gorev.jsx";
@@ -11,7 +12,7 @@ function App() {
     }, [gorevler]);
 
     function ekle(metin) {
-        setGorevler([...gorevler, { id: Date.now(), metin: metin, bitti: false }]);
+        setGorevler([...gorevler, { id: nanoid (), metin: metin, bitti: false }]);
     }
 
     function toggle(id) {
@@ -25,14 +26,13 @@ function App() {
     }
 
     const kalan = gorevler.filter((g) => !g.bitti).length;
-
     useEffect(() => {
         document.title = `Kalan görev: ${kalan}`;
     }, [kalan]);
 
     return (
         <main>
-            <h1>Yapılacaklar</h1>
+            <h1>{import.meta.env.VITE_BASLIK}</h1>
             <GorevFormu onEkle={ekle} />
             <ul>
                 {gorevler.map((g) => (

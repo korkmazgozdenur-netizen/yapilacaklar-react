@@ -81,4 +81,31 @@ li button {
 
 .bos {
     color: #999;
+}.giris-formu {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.giris-formu input {
+    padding: 8px 12px;
+    border: 2px solid #567ebb;
+    border-radius: 20px;
+}
+
+.ust-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 500px;
+    margin: 20px auto 0;
+    padding: 0 20px;
+}
+
+.link-btn {
+    background: none;
+    color: #567ebb;
+    padding: 0;
+    text-decoration: underline;
 }

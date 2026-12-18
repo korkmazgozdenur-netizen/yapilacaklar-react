@@ -7,23 +7,29 @@ import {
   doc,
   onSnapshot,
   query,
+  where,
   orderBy,
   serverTimestamp,
   writeBatch,
 } from "firebase/firestore";
-import { db } from "./firebase";
+import { auth, db } from "./firebase";
 import Gorev from "./components/Gorev.jsx";
 import GorevFormu from "./components/GorevFormu.jsx";
-import Filtre from "./components/filtre.jsx";
+import Filtre from "./components/Filtre.jsx";
 
 function App() {
   const [gorevler, setGorevler] = useState([]);
   const [filtre, setFiltre] = useState("hepsi");
   const [yukleniyor, setYukleniyor] = useState(true);
   const [hata, setHata] = useState("");
+  const uid = auth.currentUser.uid;
 
   useEffect(() => {
-    const q = query(collection(db, "gorevler"), orderBy("olusturulma", "asc"));
+    const q = query(
+      collection(db, "gorevler"),
+      where("uid", "==", uid),
+      orderBy("olusturulma", "desc")
+    );
 
     const aboneligiKapat = onSnapshot(
       q,
@@ -36,14 +42,15 @@ function App() {
         setYukleniyor(false);
         setHata("");
       },
-      () => {
+      (e) => {
+        console.log("Firestore hata:", e.code, e.message);
         setHata("Görevler yüklenirken bir hata oluştu.");
         setYukleniyor(false);
       }
     );
 
     return () => aboneligiKapat();
-  }, []);
+  }, [uid]);
 
   async function ekle(metin) {
     const temizMetin = metin.trim();
@@ -52,6 +59,7 @@ function App() {
     setHata("");
     try {
       await addDoc(collection(db, "gorevler"), {
+        uid: uid,
         metin: temizMetin,
         bitti: false,
         olusturulma: serverTimestamp(),
